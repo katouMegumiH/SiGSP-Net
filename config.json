@@ -1,0 +1,21 @@
+{
+  "seed": 2026,
+  "pool_center": "centroid",
+  "pool_radius": 6.0,
+  "width": 24,
+  "n_layers": 3,
+  "n_rbf": 12,
+  "rbf_max": 12.0,
+  "residue_cut": 9.0,
+  "surface_neighbors": 6,
+  "cross_min": 5.0,
+  "cross_span": 4.0,
+  "sigma_min": [0.15, 0.08, 0.10],
+  "sigma_max": [2.0, 1.0, 1.5],
+  "train_steps": 40,
+  "batch_size": 3,
+  "lr": 0.002,
+  "rank_weight": 1.0,
+  "reverse_steps": 10,
+  "candidates": 20
+}
