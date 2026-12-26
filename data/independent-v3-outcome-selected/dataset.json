@@ -1,0 +1,44 @@
+{
+  "name": "SiGSP-Net independent v3 exploratory case collection",
+  "version": "v3",
+  "scope": "Retrospective, outcome-selected cases. This collection differs from the original manuscript cohort and cannot be used for independent performance estimation.",
+  "counts": {
+    "uniprot_accessions": 27,
+    "pdb_entries": 1625,
+    "unique_ligand_connectivity_keys": 1625
+  },
+  "ligand_uniqueness": "First 14 characters of the InChIKey",
+  "id_sources": {
+    "pdbbind_derived_id": 526,
+    "rcsb_supplement": 1099
+  },
+  "archive_source": "RCSB PDB structures and Chemical Component Dictionary records",
+  "source_policies": [
+    "https://www.wwpdb.org/about/usage-policies",
+    "https://www.rcsb.org/pages/policies"
+  ],
+  "citation": "Credit the original structure depositors and publications linked from the PDB entry pages.",
+  "files": {
+    "cases.csv": "One row per complex. The archive field locates its data. The seed is the v3 sampling seed.",
+    "targets.csv": "Counts and target overlap indicators for v3 training and validation.",
+    "archives.csv": "Independent ZIP files by UniProt accession with SHA-256 digests. Numbered parts can each be extracted separately.",
+    "source_checksums.csv": "SHA-256 of uncompressed structure mmCIF and CCD entries.",
+    "structures/": "Deposited structures in gzipped mmCIF format, named by PDB ID.",
+    "ccd/": "Ligand definitions named by CCD ID.",
+    "features/": "Ligand, pocket and reference arrays (.npz) and residue embeddings (_esm.npy) named by PDB ID.",
+    "atoms/": "Protein heavy-atom features (.npz) named by PDB ID."
+  },
+  "evaluation_context": {
+    "pocket_center": "Known crystal ligand centroid",
+    "training_complexes": 1519,
+    "validation_complexes": 186,
+    "shared_training_or_validation_pdb_ids": 0,
+    "shared_training_or_validation_ligand_connectivity_keys": 0,
+    "shared_training_or_validation_uniprot_accessions": 11
+  },
+  "checkpoint": {
+    "repository_path": "weights/SiGSP_pilot_v3.pt",
+    "sha256": "06626112850dc639ba502fa40bf59ddc698898e6848c6e4faeb5b16b9a56669a",
+    "scope": "Independent v3 pilot generator and ranking heads. The 3PTB demo does not load this checkpoint. The original study checkpoint and v3 pipeline are outside this release."
+  }
+}
