@@ -2,7 +2,7 @@
 
 A CPU demonstration of surface-aware protein–ligand pose prediction using [PDB 3PTB](https://doi.org/10.2210/pdb3PTB/pdb), a bovine trypsin–benzamidine complex. The program fits a small network in memory, generates candidate poses, ranks them and reports the heavy-atom root-mean-square deviation (RMSD) in ångströms.
 
-**Scope.** This independent example uses the same complex for fitting and evaluation and takes the pocket center from the crystal ligand. It demonstrates the workflow only. It cannot reproduce the study’s PDBbind results or measure performance on unseen complexes. The original training pipeline, dataset splits and trained checkpoints are outside this release.
+**Scope.** This independent example uses the same complex for fitting and evaluation and takes the pocket center from the crystal ligand. It demonstrates the workflow only. It cannot measure performance on unseen complexes. The original training pipeline, dataset splits and trained checkpoints are outside this release.
 
 ## Quick start
 
