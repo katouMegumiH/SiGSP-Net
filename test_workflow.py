@@ -11,10 +11,10 @@ import unittest
 import numpy as np
 import torch
 
-from demo import ROOT, rank_ids
+from run import ROOT, rank_ids
 
 
-class TestDemo(unittest.TestCase):
+class TestWorkflow(unittest.TestCase):
     def test_rank_prioritizes_score_then_distance_then_index(self):
         poses = torch.zeros((4, 1, 3))
         poses[0, 0, 1] = 9
@@ -28,7 +28,7 @@ class TestDemo(unittest.TestCase):
     def test_quick_from_outside_project(self):
         with tempfile.TemporaryDirectory() as work:
             out = Path(work) / "results"
-            cmd = [sys.executable, "-B", str(ROOT / "demo.py"), "--quick", "--out", str(out)]
+            cmd = [sys.executable, "-B", str(ROOT / "run.py"), "--quick", "--out", str(out)]
             subprocess.run(cmd, cwd=work, check=True, stdout=subprocess.DEVNULL)
             self.assertEqual(
                 {file.name for file in out.iterdir()},
@@ -37,6 +37,8 @@ class TestDemo(unittest.TestCase):
             summary = json.loads((out / "summary.json").read_text())
             with (out / "poses.csv").open(newline="") as stream:
                 poses = list(csv.DictReader(stream))
+            cfg = json.loads((ROOT / "config.json").read_text())
+            self.assertEqual(summary["example"], cfg["complex_name"])
             self.assertEqual(len(poses), 4)
             self.assertEqual(int(poses[0]["candidate_id"]), summary["rank1_id"])
             self.assertEqual(float(poses[0]["final_RMSD_A"]), summary["rank1_RMSD_A"])

@@ -1,4 +1,4 @@
-"""Input validation and local features for the 3PTB example."""
+"""Validate the supplied complex and build local features for the CPU workflow."""
 
 from pathlib import Path
 import numpy as np

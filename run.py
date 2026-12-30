@@ -1,4 +1,4 @@
-"""Fit a small network in memory, sample poses and check them on the same 3PTB example."""
+"""Fit the network, sample poses and evaluate them on the same input complex."""
 
 import argparse
 import csv
@@ -15,9 +15,9 @@ from network import SiGSPPrototype, sigma_at
 from geometry import apply_motion, initial_poses, rmsd
 
 ROOT = Path(__file__).resolve().parent
-INPUT = ROOT / "example/3ptb.npz"
-ESM = INPUT.with_name("3ptb_esm.npy")
-DISCLAIMER = "3PTB development self-check only. Same complex for fitting and evaluation. No independent test set."
+INPUT = ROOT / "case/complex.npz"
+ESM = INPUT.with_name(INPUT.stem + "_esm.npy")
+DISCLAIMER = "Single-complex CPU workflow. The same complex is used for fitting and evaluation. No independent test set."
 
 
 def sha(path):
@@ -116,7 +116,7 @@ def generate(model, data, cache, cfg):
     return x0, x, score, order
 
 
-def report(out, data, ref, sym, predictions):
+def report(out, data, ref, sym, predictions, complex_name):
     x0, x, score, order = predictions
     # Freeze the score order before comparing any generated pose to the target.
     np.savez_compressed(
@@ -140,7 +140,7 @@ def report(out, data, ref, sym, predictions):
     best = int(final.argmin())
     summary = dict(
         notice=DISCLAIMER,
-        example="3PTB",
+        example=complex_name,
         n_candidates=len(order),
         rank1_id=order[0] + 1,
         rank1_RMSD_A=float(final[order[0]]),
@@ -165,7 +165,7 @@ def main():
         from tempfile import mkdtemp
 
         output_root.mkdir(parents=True, exist_ok=True)
-        out = Path(mkdtemp(prefix="quick-" if args.quick else "demo-", dir=output_root))
+        out = Path(mkdtemp(prefix="quick-" if args.quick else "run-", dir=output_root))
     else:
         out = args.out
         if out.exists() and (not out.is_dir() or any(out.iterdir())):
@@ -200,7 +200,7 @@ def main():
     )
     fit(model, data, cache, ref, sym, cfg, out)
     predictions = generate(model, data, cache, cfg)
-    report(out, data, ref, sym, predictions)
+    report(out, data, ref, sym, predictions, cfg["complex_name"])
     print("Output directory", out)
 
 

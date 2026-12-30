@@ -1,4 +1,4 @@
-"""Low-order scalar and vector messages for the single-complex example."""
+"""Scalar and vector message passing for the single-complex CPU workflow."""
 
 import math
 import torch

@@ -1,4 +1,4 @@
-"""Rigid motions and internal rotations. Row-vector coordinates in the receptor frame."""
+"""Pose updates and symmetry-aware RMSD for row vectors in the receptor frame."""
 
 import torch
 import torch.nn.functional as F

@@ -21,7 +21,7 @@ class TestGeometry(unittest.TestCase):
         torch.set_num_threads(1)
         cls.cfg = json.loads((ROOT / "config.json").read_text())
         cls.d, cls.ref, cls.sym = load_case(
-            ROOT / "example/3ptb.npz", dtype=torch.float64, use_esm=False
+            ROOT / "case/complex.npz", dtype=torch.float64, use_esm=False
         )
 
     def setUp(self):
